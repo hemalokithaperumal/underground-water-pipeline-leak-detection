@@ -162,21 +162,22 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The exported model file is named `demo_model..json` (with two dots) because the current app loads that exact filename. Keep it in the repository root unless you also update the path in `app.py`.
+Keep `demo_model.json` in the repository root; `app.py` loads this file at startup.
 
 ## Research notebook
 
 Open [`notebooks/research_experiments.ipynb`](notebooks/research_experiments.ipynb). It is a Google Colab workflow that reads the raw dataset from Google Drive. Before running it, download the dataset, update the `ROOT` paths to your Drive folder, and execute the cells in order. Intermediate files are written to `processed_real` in Drive and are not committed to this repository.
 
-The notebook documents dataset inspection, feature extraction, model benchmarking, noise robustness, GAN augmentation, and export of the separate website model.
+The notebook documents dataset inspection, feature extraction, model benchmarking, noise robustness, GAN augmentation, and export of the separate website model. The notebook uses Google Colab and Google Drive-specific imports; its research libraries are listed separately in `requirements-research.txt` for reference.
 
 ## Repository structure
 
 ```text
 .
 ├── app.py
-├── demo_model..json
+├── demo_model.json
 ├── requirements.txt
+├── requirements-research.txt
 ├── README.md
 ├── .gitignore
 └── notebooks/
@@ -186,8 +187,9 @@ The notebook documents dataset inspection, feature extraction, model benchmarkin
 | File | Purpose |
 |---|---|
 | `app.py` | Streamlit interface and NumPy implementation of GraphSAGE-v2 inference |
-| `demo_model..json` | Exported model weights, scaler, class labels, held-out metrics, and prepared demo samples |
+| `demo_model.json` | Exported model weights, scaler, class labels, held-out metrics, and prepared demo samples |
 | `requirements.txt` | Dependencies required to run the website |
+| `requirements-research.txt` | Additional libraries used by the research notebook |
 | `notebooks/research_experiments.ipynb` | Google Colab research and model-export workflow |
 | `.gitignore` | Excludes local environments, caches, and generated data artifacts |
 
