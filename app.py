@@ -147,7 +147,7 @@ hr {
 
 @st.cache_data
 def load_model():
-    with open("demo_model..json", "r") as file:
+    with open("demo_model.json", "r") as file:
         return json.load(file)
 
 
@@ -158,7 +158,7 @@ def load_model():
 def softmax(x):
     x = x - np.max(x)
     exp_x = np.exp(x)
-    return np.exp(x) / np.sum(np.exp(x))
+    return exp_x / np.sum(exp_x)
 
 
 # =====================================================
@@ -1317,7 +1317,7 @@ except Exception as e:
     )
 
     st.info(
-        "Please verify that demo_model..json exists in your "
+        "Please verify that demo_model.json exists in your "
         "GitHub repository and that the filename matches "
         "the filename used in load_model()."
     )
